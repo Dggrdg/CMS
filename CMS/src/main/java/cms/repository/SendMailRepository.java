@@ -16,6 +16,11 @@ public interface SendMailRepository extends JpaRepository<SendMail, Integer> {
 	@Modifying
 	@Query(value = "UPDATE pdap_apply_log SET IS_ACTIVE = '1' WHERE SN = :SN", nativeQuery = true)
 	void changeActiveStatus(@Param("SN") int sn);
+	
+	@Transactional
+	@Modifying
+	@Query(value = "UPDATE pdap_apply_log SET EMAIL_SENT = '1' WHERE SN = :SN", nativeQuery = true)
+	void changeEmilSent(@Param("SN") int sn);
 
 	List<SendMail> findByIp(String ip);
 
